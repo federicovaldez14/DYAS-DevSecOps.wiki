@@ -24,8 +24,17 @@ Versiones publicadas usadas en esta página:
    | Publicar reporte de la prueba de carga | ✅ (artefacto `reporte-slo`) |
    | **Reversión automática** | ✅ volvió a `sha-aaaaf9e` (1.1.0) |
 
+   Paso **Prueba de carga del SLO (k6)**: p95 = **613,71 ms**, por encima del umbral de 500 ms (k6 terminó con código 99). Los errores y los checks siguieron bien: el servicio funcionaba, pero lento.
+
    ```text
-   <pegar del log de "Prueba de carga del SLO": el bloque THRESHOLDS con ✗ 'p(95)<500' p(95)=... ms>
+   █ THRESHOLDS
+
+       checks
+       ✓ 'rate>0.99' rate=100.00%
+       http_req_duration
+       ✗ 'p(95)<500' p(95)=613.71ms
+       http_req_failed
+       ✓ 'rate<0.01' rate=0.00%
    ```
 
    Salida del paso **Reversión automática**: volvió a la imagen anterior **por digest**, y la prueba de humo confirmó la versión `1.1.0+sha.aaaaf9e`. Solo se recreó el contenedor de la aplicación: PostgreSQL siguió corriendo (*Up 56 minutes*), así que no se perdieron datos.

@@ -36,8 +36,17 @@ _(Daniel: umbral de 80 % y captura de JaCoCo)_
 
 Se fusionó ([PR #3](https://github.com/federicovaldez14/DYAS-DevSecOps/pull/3), [ejecución](https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41513452761)) una versión con `Thread.sleep(600)` en `listar`. Las pruebas pasaron porque no miden tiempos, pero en el entorno desplegado:
 
+**p95 = 613,71 ms** (umbral 500 ms); k6 terminó con código 99 y el job falló:
+
 ```text
-k6 terminó con código 99. <pegar del log: ✗ 'p(95)<500' p(95)=... ms  y  thresholds ... have been crossed>
+█ THRESHOLDS
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+    http_req_duration
+    ✗ 'p(95)<500' p(95)=613.71ms
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
 ```
 
 El detalle de la reversión está en [[Reversión|Reversion]].
