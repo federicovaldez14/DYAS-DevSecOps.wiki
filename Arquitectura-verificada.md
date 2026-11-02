@@ -40,7 +40,7 @@ BUILD FAILURE
 
 **Recuperación** (`git revert HEAD` en la misma rama y el check volvió a verde):
 
-<img width="1840" height="836" alt="EJ4" src="https://github.com/user-attachments/assets/5e4d6360-9fce-494a-8c19-04966266e0ea" />
+<img width="1837" height="757" alt="2" src="https://github.com/user-attachments/assets/008985d4-06eb-4393-919a-d54e369ddd52" />
 
 
 Pull Request (cerrado sin fusionar): https://github.com/federicovaldez14/DYAS-DevSecOps/pull/10
