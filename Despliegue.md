@@ -44,17 +44,22 @@ La imagen nunca se despliega como `latest`. `sha-<commit>` siempre identifica la
 
 `[CAPTURA: grafo de la ejecución con CI, Publicar y Desplegar y verificar en verde]`
 
-Pasos del job **Desplegar y verificar**:
+Pasos del job **Desplegar y verificar**: verificación de la firma, despliegue **por digest** (la imagen corre como `sha-f720e41@sha256:...`, no por una etiqueta que se pueda mover), ambos contenedores *healthy*, PostgreSQL solo en `127.0.0.1`, y la prueba de humo con la versión esperada `1.0.0+sha.f720e41`:
 
 ```text
-<pegar del log: "==> Firma válida", la referencia ...@sha256:..., "desplegada y saludable" y "==> Prueba de humo superada">
-```
-
-Versión desplegada, consultada desde otro equipo de la red:
-
-```text
-$ curl -s http://<ip>:8090/actuator/info
-<pegar: {"app":{"version":"1.0.0+sha.xxxxxxx"}}>
+==> Firma válida: ghcr.io/federicovaldez14/dyas-devsecops@sha256:c664017d1a3b0b034a99c4225ce7487dac6ff0778286b0637f32227195f0547e
+==> ghcr.io/federicovaldez14/dyas-devsecops:sha-f720e41@sha256:c664017d1a3b0b034a99c4225ce7487dac6ff0778286b0637f32227195f0547e desplegada y saludable
+NAME                  IMAGE                                                                                                                         COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+reservas-app-1        ghcr.io/federicovaldez14/dyas-devsecops:sha-f720e41@sha256:c664017d1a3b0b034a99c4225ce7487dac6ff0778286b0637f32227195f0547e   "java -XX:MaxRAMPerc…"   app        23 seconds ago   Up 16 seconds (healthy)   0.0.0.0:8090->8080/tcp, [::]:8090->8080/tcp
+reservas-postgres-1   postgres:18.6-alpine                                                                                                          "docker-entrypoint.s…"   postgres   24 seconds ago   Up 22 seconds (healthy)   127.0.0.1:5433->5432/tcp
+==> Prueba de humo contra http://localhost:8090
+  ok  health UP
+  ok  versión 1.0.0+sha.f720e41
+  ok  sin credenciales responde 401
+  ok  reserva creada (2b4ef6c4-4513-47b1-b7bb-3e7f34d64781)
+  ok  reserva consultada
+  ok  reserva cancelada
+==> Prueba de humo superada
 ```
 
 ## 5. Versión publicada con tag
