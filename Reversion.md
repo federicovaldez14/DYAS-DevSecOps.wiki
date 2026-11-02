@@ -75,8 +75,31 @@ Esta ejecución fallida es la que cuentan las métricas DORA como fallo (tasa de
    | Verificar la firma de la imagen | ✅ |
    | Volver a desplegar la versión indicada y ejecutar la prueba de humo | ✅ |
 
+   Salida del último paso: desplegó la imagen de la versión 1.0.0 **por el digest que verificó la firma** (`sha-f720e41@sha256:c664...`, el mismo del primer despliegue) y la prueba de humo confirmó `1.0.0+sha.f720e41`. PostgreSQL no se reinició (*Up 58 minutes*).
+
    ```text
-   <pegar del log: ==> Firma válida ... / versión desplegada: {"app":{"version":"1.0.0+sha.f720e41"}} / ==> Prueba de humo superada>
+   Run scripts/rollback.sh "ghcr.io/federicovaldez14/dyas-devsecops:sha-f720e41@sha256:c664017d1a3b0b034a99c4225ce7487dac6ff0778286b0637f32227195f0547e"
+   ==> Reversión a ghcr.io/federicovaldez14/dyas-devsecops:sha-f720e41@sha256:c664017d1a3b0b034a99c4225ce7487dac6ff0778286b0637f32227195f0547e
+   ==> Desplegando ghcr.io/federicovaldez14/dyas-devsecops:sha-f720e41@sha256:c664017d1a3b0b034a99c4225ce7487dac6ff0778286b0637f32227195f0547e
+    Image ghcr.io/federicovaldez14/dyas-devsecops:sha-f720e41@sha256:c664017d1a3b0b034a99c4225ce7487dac6ff0778286b0637f32227195f0547e Pulled
+    Container reservas-postgres-1 Running
+    Container reservas-app-1 Recreate
+    Container reservas-app-1 Recreated
+    Container reservas-postgres-1 Healthy
+    Container reservas-app-1 Started
+    Container reservas-app-1 Healthy
+   ==> ghcr.io/federicovaldez14/dyas-devsecops:sha-f720e41@sha256:c664017d1a3b0b034a99c4225ce7487dac6ff0778286b0637f32227195f0547e desplegada y saludable
+   NAME                  IMAGE                                                       ... STATUS                    PORTS
+   reservas-app-1        ghcr.io/federicovaldez14/dyas-devsecops:sha-f720e41@sha256:c664... Up 16 seconds (healthy)   0.0.0.0:8090->8080/tcp
+   reservas-postgres-1   postgres:18.6-alpine                                        ... Up 58 minutes (healthy)   127.0.0.1:5433->5432/tcp
+   ==> Prueba de humo contra http://localhost:8090
+     ok  health UP
+     ok  versión desplegada: {"app":{"version":"1.0.0+sha.f720e41"}}
+     ok  sin credenciales responde 401
+     ok  reserva creada (3668fbed-d84c-4066-902e-9b4ff74de3ab)
+     ok  reserva consultada
+     ok  reserva cancelada
+   ==> Prueba de humo superada
    ```
 
    `[CAPTURA: ejecución "Reversión manual" en verde]`
