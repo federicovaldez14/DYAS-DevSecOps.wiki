@@ -1,7 +1,5 @@
 # El pipeline
 
-# El pipeline
-
 ## Qué dispara la integración continua (`ci.yml`)
 
 El workflow `ci.yml` se ejecuta en cuatro situaciones:
