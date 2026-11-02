@@ -15,10 +15,17 @@ _(Daniel: umbral de 80 % y captura de JaCoCo)_
 ### En verde contra el entorno desplegado
 
 - Ejecuciones en verde: [PR #1](https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41505223772), [PR #2](https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41510821740), [tag v1.1.0](https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41512385997) y [revert](https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41516279409). En todas, el paso *Prueba de carga del SLO (k6)* pasó contra el sistema desplegado en el runner.
-- Paso *Prueba de carga del SLO*:
+- Paso *Prueba de carga del SLO* en el despliegue del PR #1: **p95 = 21,16 ms** (umbral 500 ms), **0 % de errores** y 100 % de checks:
 
 ```text
-<pegar aquí el bloque THRESHOLDS del log: p(95)=... ms, rate=...%>
+█ THRESHOLDS
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=21.16ms
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
 ```
 
 - Artefacto `reporte-slo` (captura de la sección *Artifacts* de la ejecución):
