@@ -111,6 +111,8 @@ Esta ejecución fallida es la que cuentan las métricas DORA como fallo (tasa de
    ==> Prueba de humo superada
    ```
 
-   `[CAPTURA: ejecución "Reversión manual" en verde]`
+   ![Reversión manual en verde (workflow_dispatch)](images/reversion-manual.png)
+
+   Disparada con `workflow_dispatch`: solo corrió **Reversión manual**. CI, publicación y despliegue no se ejecutaron, porque revertir no reconstruye nada: vuelve a desplegar una imagen que ya existe y está firmada.
 
 La prueba de humo verifica que la versión desplegada sea la esperada, así que en verde confirma que volvió la versión anterior.
