@@ -16,7 +16,7 @@ El runner abre la conexión hacia GitHub, así que no hay que abrir ningún puer
 
 ## 1. Imagen en GHCR
 
-`[CAPTURA: página del paquete con las etiquetas 1.0.0 / 1.1.0 y sha-...]`
+<img width="1472" height="887" alt="image" src="https://github.com/user-attachments/assets/c3281ee1-704f-4027-ae67-7356a6aca4e2" />
 
 La imagen nunca se despliega como `latest`. `sha-<commit>` siempre identifica la misma imagen y además se despliega fijada por digest (`...@sha256:...`).
 
