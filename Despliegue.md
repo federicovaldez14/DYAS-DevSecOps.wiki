@@ -18,6 +18,8 @@ El runner abre la conexión hacia GitHub, así que no hay que abrir ningún puer
 
 <img width="1472" height="887" alt="image" src="https://github.com/user-attachments/assets/c3281ee1-704f-4027-ae67-7356a6aca4e2" />
 
+Se ven las etiquetas `1.1.0` y `sha-8db8342` (versión desplegada después del revert) y `sha-be70c18` (ejercicio 5). Las entradas `sha256-...` no son imágenes nuevas: son la **firma de cosign** y la **atestación del SBOM** que el pipeline adjunta a cada imagen, guardadas junto al digest que firman.
+
 La imagen nunca se despliega como `latest`. `sha-<commit>` siempre identifica la misma imagen y además se despliega fijada por digest (`...@sha256:...`).
 
 ## 2. Runner autohospedado

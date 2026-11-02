@@ -28,9 +28,9 @@ _(Daniel: umbral de 80 % y captura de JaCoCo)_
     ✓ 'rate<0.01' rate=0.00%
 ```
 
-- Artefacto `reporte-slo` (captura de la sección *Artifacts* de la ejecución):
+- Artefactos de la ejecución: `reporte-slo` (resumen de k6) junto con los reportes de los controles de CI y el SBOM de la imagen:
 
-`[CAPTURA: artefacto reporte-slo]`
+![Artifacts de la ejecución del PR #1](images/artifacts-pr1.png)
 
 ### En rojo (ejercicio 5)
 
