@@ -22,15 +22,14 @@ La imagen nunca se despliega como `latest`. `sha-<commit>` siempre identifica la
 
 ## 2. Runner autohospedado
 
-`[CAPTURA: Settings → Actions → Runners con "dyas-<máquina>" en estado Idle y las etiquetas self-hosted, Linux, X64, dyas]`
-
+<img width="1365" height="293" alt="image" src="https://github.com/user-attachments/assets/c424f46f-19e9-41cb-a1b8-44d66b031f85" />
 - Máquina: portátil del equipo con Windows + WSL2 (Ubuntu) y Docker Desktop; runner `dyas-LAPTOP-ELK8UDVA` (v2.338.2), con Docker y el usuario del runner en el grupo `docker` (no es administrador).
 - Instalado como servicio: sigue funcionando después de cerrar la terminal y de reiniciar.
 - Etiqueta `dyas`: `cd.yml` pide `[self-hosted, linux, dyas]`.
 
 ## 3. Environment `produccion`
 
-`[CAPTURA: Settings → Environments → produccion (deployment branches main y v*, nombres de los 3 secretos sin valores, 5 variables)]`
+<img width="1269" height="378" alt="image" src="https://github.com/user-attachments/assets/cfbe8861-69e8-4c84-ac30-515737823451" />
 
 | Tipo | Nombre | Por qué |
 |---|---|---|
@@ -42,8 +41,7 @@ La imagen nunca se despliega como `latest`. `sha-<commit>` siempre identifica la
 
 - Ejecución: https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41505223772 (fusión del PR #1, 2026-11-02). Todos los pasos de **Desplegar y verificar** en verde: verificar la firma, desplegar con Docker Compose, prueba de humo y prueba de carga del SLO; la reversión automática no se ejecutó.
 
-`[CAPTURA: grafo de la ejecución con CI, Publicar y Desplegar y verificar en verde]`
-
+<img width="1402" height="695" alt="image" src="https://github.com/user-attachments/assets/e5e98644-7101-45fb-9bc7-95f1a55e960a" />
 Pasos del job **Desplegar y verificar**: verificación de la firma, despliegue **por digest** (la imagen corre como `sha-f720e41@sha256:...`, no por una etiqueta que se pueda mover), ambos contenedores *healthy*, PostgreSQL solo en `127.0.0.1`, y la prueba de humo con la versión esperada `1.0.0+sha.f720e41`:
 
 ```text
