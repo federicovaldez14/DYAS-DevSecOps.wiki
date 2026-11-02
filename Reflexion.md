@@ -1,0 +1,40 @@
+# Reflexión final
+
+## 1. Diferencia entre un hallazgo de SAST, uno de SCA y uno del escaneo de la imagen
+
+_(Daniel)_
+
+## 2. ¿Por qué Gitleaks revisa todo el historial y no solo los archivos actuales?
+
+_(Daniel)_
+
+## 3. ¿Por qué el umbral de la imagen es menos estricto que el de las dependencias? ¿Lo endurecerían en su proyecto?
+
+_(Daniel)_
+
+
+## 4. ¿Qué riesgo introduce el runner autohospedado y cómo lo mitigaron?
+
+El runner ejecuta en nuestra máquina lo que diga el workflow, con acceso a Docker. Docker equivale casi a tener privilegios de administrador sobre el host. Si alguien pudiera abrir un Pull Request que cambie un job a `runs-on: self-hosted`, podría ejecutar comandos en nuestra máquina, leer los secretos de producción o instalar algo persistente. Es la amenaza A7 de `docs/seguridad.md`.
+
+Lo mitigamos así:
+- los jobs del runner solo corren en `main`, en tags `v*` y con *Run workflow*, nunca en Pull Requests;
+- `main` está protegida por el ruleset: nadie hace push directo, todo pasa por PR con aprobación y los 5 checks en verde;
+- como el repositorio es público, los workflows de PRs de contribuidores externos necesitan aprobación;
+- el environment `produccion` solo entrega sus secretos a `main` y a los tags `v*`;
+- el runner usa un usuario sin privilegios de administrador y la aplicación corre como `uid 10001`, sin capacidades;
+- la conexión es saliente: no se abrió ningún puerto de entrada.
+
+Riesgo que queda: un integrante con permiso de escritura que apruebe un PR malicioso. Por eso la revisión del PR también es un control. En el proyecto `<...>`.
+
+## 5. ¿Qué tendrían que cambiar para pasar de despliegue continuo a entrega continua?
+
+Hoy cada cambio que llega a `main` y pasa el pipeline se despliega solo (despliegue continuo). Para pasar a entrega continua, la imagen debe quedar publicada, firmada y lista, pero una persona decide cuándo desplegarla. Bastaría con agregar **Required reviewers** al environment `produccion`: el job **Desplegar y verificar** queda en espera hasta que un integrante lo apruebe. No hay que cambiar el código ni los scripts. Otra opción es desplegar solo con tags `v*` y no con cada push a `main`.
+
+En el proyecto `<...>` (por ejemplo: si hay usuarios reales o ventanas de mantenimiento, conviene entrega continua con aprobación; en un entorno de pruebas, despliegue continuo).
+
+## 6. ¿Qué ataque evita la verificación de la firma que no evita el escaneo de la imagen?
+
+Trivy revisa **qué contiene** la imagen: paquetes y librerías con vulnerabilidades conocidas. No dice **quién la construyó**. Un atacante con una credencial filtrada de GHCR puede subir una imagen propia con una etiqueta que parece legítima (`sha-manual`, o reemplazando una etiqueta). Esa imagen puede tener una puerta trasera en el código, sin ningún CVE, y Trivy la aprobaría. Es lo que mostramos en el ejercicio 6.
+
+La verificación con cosign comprueba que el **digest** de la imagen lo firmó el workflow `cd.yml` de **este** repositorio, desde `main` o desde un tag, con la identidad OIDC de GitHub Actions. Después se despliega por digest, así que nadie puede cambiar la imagen entre la verificación y el despliegue. Protege la integridad de la cadena de suministro, que es la amenaza de *tampering* en STRIDE. El escaneo cubre las vulnerabilidades conocidas. Los dos controles se complementan.
