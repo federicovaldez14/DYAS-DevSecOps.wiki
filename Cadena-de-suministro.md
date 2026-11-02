@@ -6,15 +6,17 @@ Cada imagen que publica el job **Publicar la imagen en GHCR** se firma con cosig
 
 Evidencia en el pipeline: el paso **Verificar la firma de la imagen** pasó en todos los despliegues ([PR #1](https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41505223772), [PR #2](https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41510821740), [tag v1.1.0](https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41512385997), [ejercicio 5](https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41513452761), [revert](https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41516279409)) y en la [reversión manual](https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41515220380).
 
-Verificación local (Paso 11.5), en la máquina del runner:
-
-```sh
-export GITHUB_REPOSITORY=federicovaldez14/DYAS-DevSecOps
-scripts/verificar-firma.sh ghcr.io/federicovaldez14/dyas-devsecops:sha-aaaaf9e
-```
+Salida del paso **Verificar la firma de la imagen** en el primer despliegue ([ejecución del PR #1](https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41505223772)): la firma es válida y el script devuelve la referencia por **digest**, que es exactamente la que se despliega en el paso siguiente.
 
 ```text
-<pegar: ==> Firma válida  ...:sha-aaaaf9e@sha256:...>
+==> Firma válida: ghcr.io/federicovaldez14/dyas-devsecops@sha256:c664017d1a3b0b034a99c4225ce7487dac6ff0778286b0637f32227195f0547e
+==> ghcr.io/federicovaldez14/dyas-devsecops:sha-f720e41@sha256:c664017d1a3b0b034a99c4225ce7487dac6ff0778286b0637f32227195f0547e desplegada y saludable
+```
+
+El mismo script se puede correr a mano (Paso 11.5) en cualquier máquina con Docker:
+
+```sh
+GITHUB_REPOSITORY=federicovaldez14/DYAS-DevSecOps scripts/verificar-firma.sh ghcr.io/federicovaldez14/dyas-devsecops:sha-aaaaf9e
 ```
 
 Con `GITHUB_REPOSITORY` apuntando a otro repositorio, la misma imagen da `FIRMA NO VÁLIDA`: la firma no solo dice que la imagen está firmada, sino **quién** la firmó.
