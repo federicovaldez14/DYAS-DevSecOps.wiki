@@ -108,3 +108,7 @@ Para eliminarlo del todo habría que reemplazar HTTP Basic por tokens Bearer (OA
 ## Dependabot
 
 Dependabot está activo en el repositorio y propone actualizaciones cuando una dependencia tiene una versión corregida.
+
+<img width="1202" height="713" alt="WhatsApp Image 2026-11-02 at 16 01 44" src="https://github.com/user-attachments/assets/241cc408-0ddf-4bcb-aa8b-689fd4941c46" />
+
+
