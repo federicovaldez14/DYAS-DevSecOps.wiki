@@ -19,10 +19,9 @@ El pipeline de CI aplica cuatro controles de seguridad. Cada uno mira una parte 
 
 **Fragmento del log:**
 
-```
+
 <img width="1626" height="316" alt="EJ1" src="https://github.com/user-attachments/assets/e6541fcf-6fb6-49be-a2cc-abdf453e2c21" />
 
-```
 
 **Pull Request (cerrado sin fusionar):** https://github.com/federicovaldez14/DYAS-DevSecOps/pull/5
 
@@ -36,12 +35,12 @@ El pipeline de CI aplica cuatro controles de seguridad. Cada uno mira una parte 
 
 **Fragmento del log** (el valor del secreto aparece como `REDACTED`):
 
-```
+
 <img width="1407" height="647" alt="EJ2" src="https://github.com/user-attachments/assets/ecee4e79-6753-4ddc-980c-7c2e8c51dbd3" />
 
 <img width="1846" height="837" alt="EJ2 2" src="https://github.com/user-attachments/assets/6c52636b-fc0c-47ea-9ad9-3235cac74b9e" />
 
-```
+
 
 **Pull Request (cerrado sin fusionar, rama borrada):** https://github.com/federicovaldez14/DYAS-DevSecOps/pull/6
 
@@ -68,10 +67,10 @@ BUILD FAILURE
 
 **Checks después del REVERT:**
 
-```
+
 <img width="1625" height="267" alt="EJ3 REVERT" src="https://github.com/user-attachments/assets/0d260e86-b31b-4419-9d88-a285437c0def" />
 
-```
+
 
 ## Ejercicio 4: hallazgo SAST sin tratar
 
@@ -102,11 +101,9 @@ Para eliminarlo del todo habría que reemplazar HTTP Basic por tokens Bearer (OA
 
 **Fragmento del log:**
 
-```
+
 <img width="1840" height="836" alt="EJ4" src="https://github.com/user-attachments/assets/274b4679-c8d4-4ca9-b072-c51b799e975e" />
 
-
-```
 
 ## Dependabot
 
