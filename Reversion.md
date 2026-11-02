@@ -25,11 +25,37 @@ Versiones publicadas usadas en esta página:
    | **Reversión automática** | ✅ volvió a `sha-aaaaf9e` (1.1.0) |
 
    ```text
-   <pegar del log de "Prueba de carga del SLO": ✗ 'p(95)<500' p(95)=... ms>
-   <pegar del log de "Reversión automática": ==> Reversión a ... / ==> Prueba de humo superada>
+   <pegar del log de "Prueba de carga del SLO": el bloque THRESHOLDS con ✗ 'p(95)<500' p(95)=... ms>
    ```
 
-   `[CAPTURA: ejecución con "Desplegar y verificar" en rojo y el paso "Reversión automática" en verde]`
+   Salida del paso **Reversión automática**: volvió a la imagen anterior **por digest**, y la prueba de humo confirmó la versión `1.1.0+sha.aaaaf9e`. Solo se recreó el contenedor de la aplicación: PostgreSQL siguió corriendo (*Up 56 minutes*), así que no se perdieron datos.
+
+   ```text
+   Run scripts/rollback.sh
+   ==> Reversión a ghcr.io/federicovaldez14/dyas-devsecops:sha-aaaaf9e@sha256:ef2906ebedeba04afc71809d40e86a1acb25c4c2afde9b4464717b07cd206159
+   ==> Desplegando ghcr.io/federicovaldez14/dyas-devsecops:sha-aaaaf9e@sha256:ef2906ebedeba04afc71809d40e86a1acb25c4c2afde9b4464717b07cd206159
+    Image ghcr.io/federicovaldez14/dyas-devsecops:sha-aaaaf9e@sha256:ef2906ebedeba04afc71809d40e86a1acb25c4c2afde9b4464717b07cd206159 Pulled
+    Container reservas-postgres-1 Running
+    Container reservas-app-1 Recreate
+    Container reservas-app-1 Recreated
+    Container reservas-postgres-1 Healthy
+    Container reservas-app-1 Started
+    Container reservas-app-1 Healthy
+   ==> ghcr.io/federicovaldez14/dyas-devsecops:sha-aaaaf9e@sha256:ef2906ebedeba04afc71809d40e86a1acb25c4c2afde9b4464717b07cd206159 desplegada y saludable
+   NAME                  IMAGE                                                       ... STATUS                    PORTS
+   reservas-app-1        ghcr.io/federicovaldez14/dyas-devsecops:sha-aaaaf9e@sha256:ef29... Up 16 seconds (healthy)   0.0.0.0:8090->8080/tcp
+   reservas-postgres-1   postgres:18.6-alpine                                        ... Up 56 minutes (healthy)   127.0.0.1:5433->5432/tcp
+   ==> Prueba de humo contra http://localhost:8090
+     ok  health UP
+     ok  versión desplegada: {"app":{"version":"1.1.0+sha.aaaaf9e"}}
+     ok  sin credenciales responde 401
+     ok  reserva creada (8301bc69-486a-4505-a901-3b4eee9cfb9e)
+     ok  reserva consultada
+     ok  reserva cancelada
+   ==> Prueba de humo superada
+   ```
+
+   ![Ejecución del ejercicio 5: Desplegar y verificar en rojo](images/ej5-grafo.png)
 
 3. El cambio se sacó de `main` con `git revert` en el [PR #4](https://github.com/federicovaldez14/DYAS-DevSecOps/pull/4).
 
