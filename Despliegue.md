@@ -31,7 +31,7 @@ La imagen nunca se despliega como `latest`. `sha-<commit>` siempre identifica la
 
 ## 3. Environment `produccion`
 
-<img width="1269" height="378" alt="image" src="https://github.com/user-attachments/assets/cfbe8861-69e8-4c84-ac30-515737823451" />
+<img width="1200" height="770" alt="image" src="https://github.com/user-attachments/assets/0846164c-e4e4-43f9-9623-bda79d991c05" />
 
 | Tipo | Nombre | Por qué |
 |---|---|---|
