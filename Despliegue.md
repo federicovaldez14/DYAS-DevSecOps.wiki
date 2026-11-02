@@ -68,5 +68,5 @@ Se subió `<version>` a `1.1.0` en un Pull Request y, después de fusionarlo, se
 
 - PR de la versión: https://github.com/federicovaldez14/DYAS-DevSecOps/pull/2 ([ejecución de CD al fusionar](https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41510821740), en verde)
 - Ejecución del tag `v1.1.0`: https://github.com/federicovaldez14/DYAS-DevSecOps/actions/runs/41512385997 (en verde: publicó `1.1.0` y `sha-aaaaf9e` y desplegó)
-- `[CAPTURA: paquete con la etiqueta 1.1.0]`
+- La etiqueta `1.1.0` aparece en el paquete (ver la captura de la sección 1).
 - Release: https://github.com/federicovaldez14/DYAS-DevSecOps/releases/tag/v1.1.0
